@@ -1,4 +1,4 @@
-/* Sylora v1.0.2 */
+/* Sylora v1.0.3 */
 :root{--green:#0f2f27;--green2:#17433a;--gold:#d6b27a;--gold2:#ecd3a3;--cream:#f6f3ec;--sand:#ebe5d8;--ink:#1c2a25;--mute:#5d6b65;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost","Segoe UI",sans-serif;--ease:cubic-bezier(.22,.8,.24,1)}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;overflow-x:clip;max-width:100%}
 body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.65;overflow-x:clip;max-width:100%;animation:pgIn .7s var(--ease) both}

@@ -1,5 +1,5 @@
 document.documentElement.classList.add("js");
-/* Sylora v1.0.2 */
+/* Sylora v1.0.3 */
 const WA_NUMBER="919999999999"; // <-- replace with your WhatsApp number (country code + number, no + or spaces)
 const WA_TEXT="Hello Sylora, I would like to know more about your stay and events.";
 const wa=t=>`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t||WA_TEXT)}`;
@@ -29,7 +29,7 @@ document.querySelectorAll("form[data-form]").forEach(f=>f.addEventListener("subm
 // gallery
 const lb=document.querySelector(".lb");
 document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("on"));b.classList.add("on");document.querySelectorAll(".mason .g").forEach(g=>g.classList.toggle("hide",b.dataset.f!="all"&&g.dataset.c!=b.dataset.f))});
-document.querySelectorAll(".mason .g").forEach(g=>g.onclick=()=>{lb.querySelector(".ph").className=g.querySelector(".ph").className.replace("ph","ph");lb.classList.add("open")});
+document.querySelectorAll(".mason .g").forEach(g=>g.onclick=()=>{const p=g.querySelector(".ph"),q=lb.querySelector(".ph");q.className=p.className;q.innerHTML=p.innerHTML;lb.classList.add("open")});
 if(lb){lb.onclick=()=>lb.classList.remove("open");addEventListener("keydown",e=>e.key=="Escape"&&lb.classList.remove("open"))}
 
 setTimeout(()=>document.querySelectorAll(".rv:not(.in)").forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight*1.2)e.classList.add("in")}),1500);
