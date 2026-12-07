@@ -1,17 +1,18 @@
-/* Sylora v1.0.0 */
+document.documentElement.classList.add("js");
+/* Sylora v1.0.1 */
 const WA_NUMBER="919999999999"; // <-- replace with your WhatsApp number (country code + number, no + or spaces)
 const WA_TEXT="Hello Sylora, I would like to know more about your stay and events.";
 const wa=t=>`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t||WA_TEXT)}`;
 document.querySelectorAll("[data-wa]").forEach(a=>{a.href=wa(a.dataset.wa||"");a.target="_blank";a.rel="noopener"});
-const hdr=document.querySelector(".hdr"),top=document.querySelector(".top");
-const onScroll=()=>{const y=scrollY;hdr.classList.toggle("solid",y>40);top.classList.toggle("show",y>700);
+const hdr=document.querySelector(".hdr"),toTop=document.querySelector(".top");
+const onScroll=()=>{const y=scrollY;hdr.classList.toggle("solid",y>40);toTop.classList.toggle("show",y>700);
  const b=document.querySelector(".hero .bg");if(b&&y<900)b.style.translate=`0 ${y*.18}px`};
 addEventListener("scroll",onScroll,{passive:true});onScroll();
-top.onclick=()=>scrollTo({top:0});
+toTop.onclick=()=>scrollTo({top:0});
 const menu=document.querySelector(".menu"),bg=document.querySelector(".burger");
 bg.onclick=()=>{const o=menu.classList.toggle("open");bg.setAttribute("aria-expanded",o);bg.innerHTML=`<svg class="i"><use href="assets/icons.svg#${o?"close":"menu"}"/></svg>`};
 // reveal
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:0,rootMargin:"0px 0px -6% 0px"});
 document.querySelectorAll(".rv,.title").forEach((el,i)=>{io.observe(el)});
 // stagger inside grids
 document.querySelectorAll(".grid,.feat,.stats,.mason").forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty("--d",i*.09+"s")));
@@ -30,3 +31,5 @@ const lb=document.querySelector(".lb");
 document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("on"));b.classList.add("on");document.querySelectorAll(".mason .g").forEach(g=>g.classList.toggle("hide",b.dataset.f!="all"&&g.dataset.c!=b.dataset.f))});
 document.querySelectorAll(".mason .g").forEach(g=>g.onclick=()=>{lb.querySelector(".ph").className=g.querySelector(".ph").className.replace("ph","ph");lb.classList.add("open")});
 if(lb){lb.onclick=()=>lb.classList.remove("open");addEventListener("keydown",e=>e.key=="Escape"&&lb.classList.remove("open"))}
+
+setTimeout(()=>document.querySelectorAll(".rv:not(.in)").forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight*1.2)e.classList.add("in")}),1500);
