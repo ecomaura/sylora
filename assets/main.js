@@ -1,5 +1,5 @@
 document.documentElement.classList.add("js");
-/* Sylora v1.0.1 */
+/* Sylora v1.0.2 */
 const WA_NUMBER="919999999999"; // <-- replace with your WhatsApp number (country code + number, no + or spaces)
 const WA_TEXT="Hello Sylora, I would like to know more about your stay and events.";
 const wa=t=>`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t||WA_TEXT)}`;

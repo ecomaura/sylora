@@ -1,4 +1,4 @@
-/* Sylora v1.0.1 */
+/* Sylora v1.0.2 */
 :root{--green:#0f2f27;--green2:#17433a;--gold:#d6b27a;--gold2:#ecd3a3;--cream:#f6f3ec;--sand:#ebe5d8;--ink:#1c2a25;--mute:#5d6b65;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost","Segoe UI",sans-serif;--ease:cubic-bezier(.22,.8,.24,1)}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;overflow-x:clip;max-width:100%}
 body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.65;overflow-x:clip;max-width:100%;animation:pgIn .7s var(--ease) both}
@@ -128,3 +128,14 @@ table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;ove
 @media(max-width:980px){.hdr.solid .menu,.menu{height:100vh;height:100dvh;position:fixed;top:0;right:0}.menu a.btn{margin-top:8px}.lead{margin-bottom:34px}.split .ph{min-height:300px}}
 @media(max-width:620px){.logo img{height:56px}.hdr.solid .logo img{height:46px}.hero h1{font-size:2.6rem}.phero{min-height:46vh;padding:130px 0 56px}.book{margin-top:-30px}.stats b{font-size:2.4rem}.wa{width:56px;height:56px;right:16px;bottom:16px}.top{left:16px;bottom:16px}.wa em{display:none}form.f{padding:22px}}
 .hero .bg .c{display:none}.hero .bg .ph:before{display:none}
+
+.i{display:inline-block;vertical-align:-.2em}.feat .i,.ph .c .i{display:block}
+.ft a{display:flex;align-items:center;gap:10px}.ft p{display:flex;gap:10px;align-items:flex-start}.ft p .i{margin-top:.25em}.ft .cols>div>p{display:block}.ft .cols>div:last-child>p{display:flex}.ft .logo{display:inline-block;padding:0}
+.feat div{display:flex;flex-direction:column;gap:6px}.feat h3{font-size:1.4rem;margin:0}.feat p{line-height:1.55}.feat .i{margin-bottom:8px}
+.steps{counter-reset:s}.step{counter-increment:s;position:relative;padding:34px 30px;overflow:hidden;transition:transform .45s var(--ease),box-shadow .45s}
+.step:before{content:"0" counter(s);position:absolute;right:20px;top:6px;font:500 4.5rem/1 var(--serif);color:rgba(214,178,122,.3)}
+.step:after{content:"";position:absolute;left:0;top:0;height:3px;width:56px;background:var(--gold);transition:width .6s var(--ease)}.step:hover{transform:translateY(-6px)}.step:hover:after{width:100%}
+.step h3{font-size:1.6rem;margin-bottom:8px;color:var(--ink)}.quote.step p{font:400 .98rem/1.6 var(--sans);color:var(--mute)}
+.quote{transition:transform .45s var(--ease),box-shadow .45s}.quote:hover{transform:translateY(-6px)}
+.card .bd p{line-height:1.55;margin-bottom:4px}.price{margin-top:10px}
+.soc a{flex:none;justify-content:center;width:42px;height:42px}.soc{flex-wrap:wrap}
